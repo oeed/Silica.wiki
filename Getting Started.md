@@ -117,7 +117,7 @@ This is something most of you should feel right at home with! As magical as Sili
 
 *As mentioned earlier, we're still not exactly sure how this will work. Just edit the startup file in the demo to suit your needs. (just ignore the logging stuff)*
 
-```
+```lua
 os.loadAPI( "Silica" )
 
 ExampleApplication():run( ... )
