@@ -1,0 +1,124 @@
+# Getting Started
+
+So, you want to make a Silica application? Good choice.
+
+## A brief outline of why Silica applications are awesome
+
+Silica is designed for the core purpose of making awesome things super fast super easily ... or at least once you know how, but that's what the documentation's for. :smile:
+
+A few main points:
+
+- Silica is entirely object oriented, it is ***impossible*** to use the traditional script based approach.
+
+- Silica is intended only to be used with GUI centric programs, you can't really use it for background programs.
+
+- Silica is very different, and might be very confusing initially. If you haven't used object oriented programming before this isn't the best place to start, at all.
+
+- Silica projects are very multi-file heavy. If you've got lots of files and subclasses you're doing it right. Don't try to use less, it won't help you. Command/Control + P in Sublime Text will help too.
+
+
+## Creating a barebones application
+
+### Folder structure
+
+*While Dan's new project is in development you'll need to follow the instructions in README.md. In addition, the loading method is still to be decided upon. You'll need to use the /applications folder and put your files in there.*
+
+Silica uses a special folder structure for files based upon the type of file. Files not in these folders won't do anything, but you should avoid doing so.
+
+```
+classes/
+fonts/
+interfaces/
+themes/
+resources/
+miscellaneous/
+```
+
+You don't need to create all of the folders, only the ones you need. You can also have as many folders as you want with whatever names you want (including spaces) in within these folders, or you can just have them all in the same folder. Make sure you **don't have files with identical names in different subfolders** though! For example, the following structures are both valid.
+
+```
+classes/
+	ClassOne.lua
+	ClassTwo.lua
+	ClassThree.lua
+	ClassFour.lua
+```
+
+```
+classes/
+	- ClassOne.lua
+	- ClassTwo.lua
+	Sub Folder/
+		- ClassThree.lua
+		Sub Sub Folder/
+			- ClassFour.lua
+```
+
+#### classes
+
+As the name suggests, this folder is for storing all your classes (i.e. *all* your code). Any 'traditional' APIs that you would've loaded using `os.loadAPI` need to be ported to a Silica class. A page will be created to explain how to do that (TODO), it's not very difficult.
+
+#### fonts
+
+If you have any custom fonts you can put them in here. Font creation software will be made at some point to allow this.
+
+#### interfaces
+
+All your interface layout files need to go here.
+
+#### resources
+
+Any multimedia or data files (such as images, audio, template files, etc) need to be stored in here. Basically, all of Silica's built-in classes that load files like images will only take them from here.
+
+#### miscellaneous
+
+If there are any files that don't fit in the above categories put them in here.
+
+### Creating your first subclass
+
+As you will know from your experience with object oriented programming, subclassing is a vital component. Silica, to put it frankly, emphasises subclassing the crap out of everything. Each Silica application needs to subclass `Application` to run.
+
+#### What does the Application class do?
+
+The `Application` class (and your subclass) is in charge of receiving events from the computer (it is the one that calls os.pullEvent). It is also in charge of changing and loading the interface.
+
+#### Subclassing Application
+
+So, lets make this first subclass!
+
+Class naming convention is to put the name of what the class is or does in front of the name of the subclass. In this example, I'm calling my application *Example*, so my `Application` subclass is going to be called `ExampleApplication`.
+
+First, make a new file in your 'classes' folder. You should **always** name the file the same name as the class with *.lua* on the end. So, for this example, I'm naming the file *ExampleApplication.lua*. You should ***never*** have more than one class in the same file. **Ever**. oeed will find you while you're sleeping and [Shia LaBeouf](https://www.youtube.com/watch?v=o0u4M6vppCI) you to a million pieces if you do.
+
+![Creating a new class](http://puu.sh/iXxea/61ef1b9cca.png)
+
+Silica has some very sexy syntax for making classes. The following makes your subclass of application.
+
+```lua
+class "ExampleApplication" extends "Application" {
+	name = "Example";
+	interfaceName = "example";
+}
+```
+
+Let's examine what it's doing there. This explanation of the class system will be quite brief, there is a much more in-depth explanation on this page (TODO).
+
+`class` starts defining a class, it's like writing function or local. You then write the name of the class as a string (*not* a variable name like you would with a function or local). If your class is a subclass, it extends another class, you then write `extends` followed by a string with the name of the super class.
+
+You then follow the class definition with a table (this is required whether you need it or not). It defines properties for the class, so, for example, the width, name, etc. You do *not* define functions here. If your property starts without a value use `false`, not `nil`. There's good reasoning behind that, which is explained in that article.
+
+Back to our example. We defined two properties, `name` and `interfaceName`. As this is a subclass they override the values in `Application`. The `name` property defines the human readable name for the application. So, for example, if this application was Google Chrome the value for name would be *"Google Chrome"*. The next value, `interfaceName` is a bit less obvious. It is the name of the interface file that gets loaded when the application is started. We'll explain what interfaces are in the next section.
+
+### Creating the startup file
+
+This is something most of you should feel right at home with! As magical as Silica is, you need a good old basic Lua file to get the ball rolling. For this example I'm just going to call the file *startup*, but you can use whatever name you want, it's the file that, when called, will start your application.
+
+*As mentioned earlier, we're still not exactly sure how this will work. Just edit the startup file in the demo to suit your needs. (just ignore the logging stuff)*
+
+```
+os.loadAPI( "Silica" )
+
+ExampleApplication():run( ... )
+```
+
+That's it! Obviously, replace `ExampleApplication` if your subclass name is different. The `...` is important, it passes any command line arguments to the application.
