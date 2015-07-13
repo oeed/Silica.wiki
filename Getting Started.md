@@ -88,7 +88,9 @@ So, lets make this first subclass!
 
 Class naming convention is to put the name of what the class is or does in front of the name of the subclass. In this example, I'm calling my application *Example*, so my `Application` subclass is going to be called `ExampleApplication`.
 
-First, make a new file in your 'classes' folder. You should **always** name the file the same name as the class with *.lua* on the end. So, for this example, I'm naming the file *ExampleApplication.lua*. You should ***never*** have more than one class in the same file. **Ever**. oeed will find you while you're sleeping and [Shia LaBeouf](https://www.youtube.com/watch?v=o0u4M6vppCI) you to a million pieces if you do.
+First, make a new file in your 'classes' folder. You should **always** name the file the same name as the class with *.lua* on the end. So, for this example, I'm naming the file *ExampleApplication.lua*.
+
+You should ***never*** have more than one class in the same file. **Ever**. oeed will find you while you're sleeping and [Shia LaBeouf](https://www.youtube.com/watch?v=o0u4M6vppCI) you to a million pieces if you do.
 
 ![Creating a new class](http://puu.sh/iXxea/61ef1b9cca.png)
 
