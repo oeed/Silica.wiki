@@ -132,3 +132,41 @@ ExampleApplication():run( ... )
 *Note: you always use Application.load, not the name of your subclass. This is because it probably isn't even loaded when you're caling it.*
 
 That's it! Obviously, replace `ExampleApplication` if your subclass name is different. The `...` is important, it passes any command line arguments to the application.
+
+### Creating the interface
+
+The last step needed for creating your first program is to create an interface file. An interface defines what you see on screen, such as buttons, text boxes, etc. You can switch interfaces at any time as well (for example, a main page interface and an options page interface).
+
+In Silica, interfaces are defined using an XML subset (Silica Markup Langauge), the file extension for an interface is *.sinterface* (Silica Interface).
+
+Let's create your interface file. Create a new file called *example.sml* and put it in your *interfaces* folders. If your text editor has synatx highlighting, you may want to make *.sinterface* use XML highlighting by default.
+
+Interface markup files are simple. There is always *one* root element/tag/node. The type of this element is the name of the class the element represents. In Silica, interfaces are controlled and displayed by the class `ApplicationContainer`, it's the class that holds your buttons, sets the background colour and so on.
+
+Therefore, the start of your basic interface file is the following:
+
+```xml
+<ApplicationContainer>
+
+</ApplicationContainer>
+```
+
+In other areas of Silica where an XML format is used (such as themes) the same priciple applies.
+
+#### Adding a button
+
+So, lets add our first button to your interface.
+
+Once again, the element type is the same as the class you are inserting. The name of the button class is simply `Button`. Properties for the view in your interface (such as size, text, location, etc.) are defined as attributes.
+
+```xml
+<ApplicationContainer>
+	<Button x=10 y=10 text="Hello there!" />
+</ApplicationContainer>
+```
+
+You'll notice that unlike regular XML, quotation marks are not required for an attribute value if there are no special characters or spaces, you can do that for both text and numbers.
+
+*Note: for all elements that do not support children (i.e. views within the view) you **must** make it an inline element (having the closing / within the original tag, think img tags in HTML). The only elements that support children are subclasses of `Container` (ApplicationContainer is one of them)*
+
+At this point you should be able to fire your program up and see your button!
