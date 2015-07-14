@@ -21,7 +21,7 @@ A few main points:
 
 ### Folder structure
 
-*While Dan's new project is in development you'll need to follow the instructions in README.md. In addition, the loading method is still to be decided upon. You'll need to use the /applications folder and put your files in there.*
+*While Dan's new project is in development you'll need to follow the instructions in README.md to download Silica.*
 
 Silica uses a special folder structure for files based upon the type of file. Files not in these folders won't do anything, but you should avoid doing so.
 
@@ -113,14 +113,21 @@ Back to our example. We defined two properties, `name` and `interfaceName`. As t
 
 ### Creating the startup file
 
+Okay I lied, there are three lines of normal script.
+
 This is something most of you should feel right at home with! As magical as Silica is, you need a good old basic Lua file to get the ball rolling. For this example I'm just going to call the file *startup*, but you can use whatever name you want, it's the file that, when called, will start your application.
 
-*As mentioned earlier, we're still not exactly sure how this will work. Just edit the startup file in the demo to suit your needs. (just ignore the logging stuff)*
-
 ```lua
-os.loadAPI( "Silica" )
+dofile( "Silica" )
+
+Application.load( "/application" )
 
 ExampleApplication():run( ... )
 ```
+
+`dofile` is running a prepackaged collection of files, in this case, Silica. It loads all the classes and adds it interfaces, themes, etc. accesable to the application. If you use the packaging tool, explain on this page (TODO), you can do the same with your own code. This allows you to make really easy to distribute and load frameworks and APIs.
+
+`Application.load` loads all the files in the folder specified, it does the same as dofile except rather than taking it from a prepackaged collection of files it loads it from a folder. It's okay to use either this or `dofile` in the distribution of your application, use whatever works best for you.
+
 
 That's it! Obviously, replace `ExampleApplication` if your subclass name is different. The `...` is important, it passes any command line arguments to the application.
