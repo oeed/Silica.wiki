@@ -19,9 +19,13 @@ A few main points:
 
 ## Creating a barebones application
 
+### Installing Silica
+
+We haven't quite figured out how Silica will be distributed yet. For now download the file 'Silica' from GitHub and place it in your root folder.
+
 ### Folder structure
 
-*While Dan's new project is in development you'll need to follow the instructions in README.md to download Silica.*
+*While Dan's new project is in development you'll need to follow the instructions in README.md to download the emulator (but DON'T install Silica, use the instructions above).*
 
 Silica uses a special folder structure for files based upon the type of file. Files not in these folders won't do anything, but you should avoid doing so.
 
@@ -76,7 +80,7 @@ If there are any files that don't fit in the above categories put them in here.
 
 ### Creating your first subclass
 
-As you will know from your experience with object oriented programming, subclassing is a vital component. If you don't know what subclassing is, honestly, learn about object oriented programming elsewhere, you'll get lost very quickly here. Silica, to put it frankly, emphasises subclassing the crap out of everything. Each Silica application needs to subclass `Application` to run.
+As you will know from your experience with object oriented programming, subclassing is a vital component. If you don't know what subclassing is, then you'll need to learn about object oriented programming elsewhere, you'll get lost very quickly here. Silica, to put it frankly, emphasises subclassing the crap out of everything. Each Silica application needs to subclass `Application` to run.
 
 #### What does the Application class do?
 
@@ -107,7 +111,7 @@ Let's examine what it's doing there. This explanation of the class system will b
 
 `class` starts defining a class, it's like writing `function` or `local`. You then write the name of the class as a string (*not* a variable name like you would with a function or local). If your class is a subclass, it extends another class, you then write `extends` followed by a string with the name of the super class.
 
-You then follow the class definition with a table (this is required whether you have properties to go in it or not). It defines properties for the class, for example, the width, name, etc. You do ***not*** define functions here. If your property starts without a value use `false`, not `nil`. There's good reasoning behind that, which is explained in that previously mentioned page.
+You then follow the class definition with a table (this is required whether you have properties to go in it or not). It defines properties for the class, for example, the width, name, etc. You do ***not*** define functions here. If your property starts without a value ***must*** use `false`, do not use `nil` or leave it out of the table. There's good reasoning behind that, which is explained in that previously mentioned page.
 
 Back to our example. We defined two properties, `name` and `interfaceName`. As this is a subclass, they override the values in `Application`. The `name` property defines the human readable name for the application. So, for example, if this application was Google Chrome the value for name would be *"Google Chrome"*. The next value, `interfaceName` is a bit less obvious. It is the name of the interface file that gets loaded when the application is started. We'll explain what interfaces are soon.
 
@@ -120,9 +124,21 @@ This is something most of you should feel right at home with! As magical as Sili
 ```lua
 dofile( "Silica" )
 
-Application.load( "/application" )
+Application.load( "/" )
 
 ExampleApplication():run( ... )
+```
+
+*Note: until Dan's project is actually released you won't be able to read any errors as normal text can't be drawn. Add this snippet above dofile for them to be put in to a file called 'log'*
+
+```lua
+fs.open( "log", "w" ).close()
+function _G.print( ... )
+	local h = fs.open( "log", "a" )
+	h.write( tostring( ... or "" ) .. "\n" )
+	h.close()
+end
+
 ```
 
 `dofile` is running a prepackaged collection of files, in this case, Silica. It loads all the classes and makes all the interfaces, themes, etc. accesable to the application. If you use the packaging tool, explain on this page (TODO), you can do the same with your own code. This allows you to make really easy to distribute and load frameworks and APIs.
@@ -139,7 +155,7 @@ The last step needed for creating your first program is to create an interface f
 
 In Silica, interfaces are defined using an XML subset (Silica Markup Langauge), the file extension for an interface is *.sinterface* (Silica Interface).
 
-Let's create your interface file. Create a new file called *example.sml* and put it in your *interfaces* folders. If your text editor has synatx highlighting, you may want to make *.sinterface* use XML highlighting by default.
+Let's create your interface file. Create a new file called *example.sinterface* and put it in your *interfaces* folder. If your text editor has synatx highlighting, you may want to make *.sinterface* use XML highlighting by default.
 
 Interface markup files are simple. There is always *one* root element/tag/node. The type of this element is the name of the class the element represents. In Silica, interfaces are controlled and displayed by the class `ApplicationContainer`, it's the class that holds your buttons, sets the background colour and so on.
 
@@ -151,7 +167,7 @@ Therefore, the start of your basic interface file is the following:
 </ApplicationContainer>
 ```
 
-In other areas of Silica where an XML format is used (such as themes) the same priciple applies.
+In other areas of Silica where an XML format is used (such as themes) the same principle applies.
 
 #### Adding a button
 
@@ -165,8 +181,23 @@ Once again, the element type is the same as the class you are inserting. The nam
 </ApplicationContainer>
 ```
 
-You'll notice that unlike regular XML, quotation marks are not required for an attribute value if there are no special characters or spaces, you can do that for both text and numbers.
+You'll notice that, unlike regular XML, quotation marks are not required for an attribute value if there are no special characters or spaces, you can do that for both text and numbers.
 
-*Note: for all elements that do not support children (i.e. views within the view) you **must** make it an inline element (having the closing / within the original tag, think img tags in HTML). The only elements that support children are subclasses of `Container` (ApplicationContainer is one of them)*
+*Note: for all elements that do not support children (i.e. views within the view) you ***must*** make it an inline element (having the closing / within the original tag, think img tags in HTML). The only elements that support children are subclasses of `Container` (ApplicationContainer is one of them).*
 
-At this point you should be able to fire your program up and see your button!
+At this point you should be able to fire your program up and see your button! If something isn't working compare your file tree to mine or check the help page for information about to solve issues you're having:
+
+![](http://puu.sh/iYDgI/453c165c80.png)
+
+## Where to next?
+
+That's it for the Getting Started guide. At this stage you should have a basic application running with a button.
+
+There are a huge number of things you can do with Silica. Check out the pages on the sidebar for pages on how to achieve specific tasks.
+
+I'd recommend checking out these pages to get a better understanding of the basic principles:
+
+- Basic Interfaces (TODO)
+- The Silica Class System (TODO)
+- Subclassing ApplicationContainer (TODO)
+- InterfaceOutlets and Actions (TODO)
