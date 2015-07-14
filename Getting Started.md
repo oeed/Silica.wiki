@@ -34,7 +34,7 @@ resources/
 miscellaneous/
 ```
 
-You don't need to create all of the folders, only the ones you need. You can also have as many folders as you want with whatever names you want (including spaces) in within these folders, or you can just have them all in the same folder. Make sure you **don't have files with identical names in different subfolders** though! For example, the following structures are both valid.
+You don't need to create all of the folders, only the ones you need. You can also have as many folders as you want with whatever names you want (including spaces) within these folders, or you can just have them all in the same folder. Make sure you **don't have files with identical names in different subfolders** though! For example, the following structures are both valid.
 
 ```
 classes/
@@ -56,7 +56,7 @@ classes/
 
 #### classes
 
-As the name suggests, this folder is for storing all your classes (i.e. *all* your code). Any 'traditional' APIs that you would've loaded using `os.loadAPI` need to be ported to a Silica class. A page will be created to explain how to do that (TODO), it's not very difficult.
+As the name suggests, this folder is for storing all your classes (i.e. *all* your code). Any 'traditional' APIs that you would've loaded using `os.loadAPI` needs to be ported to a Silica class. A page will be created to explain how to do that (TODO), it's not very difficult.
 
 #### fonts
 
@@ -76,7 +76,7 @@ If there are any files that don't fit in the above categories put them in here.
 
 ### Creating your first subclass
 
-As you will know from your experience with object oriented programming, subclassing is a vital component. Silica, to put it frankly, emphasises subclassing the crap out of everything. Each Silica application needs to subclass `Application` to run.
+As you will know from your experience with object oriented programming, subclassing is a vital component. If you don't know what subclassing is, honestly, learn about object oriented programming elsewhere, you'll get lost very quickly here. Silica, to put it frankly, emphasises subclassing the crap out of everything. Each Silica application needs to subclass `Application` to run.
 
 #### What does the Application class do?
 
@@ -86,9 +86,9 @@ The `Application` class (and your subclass) is in charge of receiving events fro
 
 So, lets make this first subclass!
 
-Class naming convention is to put the name of what the class is or does in front of the name of the subclass. In this example, I'm calling my application *Example*, so my `Application` subclass is going to be called `ExampleApplication`.
+Class naming convention is to put the name of what the class is or does in front of the name of the subclass. In this example, I'm calling my application *Example*, so my `Application` subclass is going to be called `ExampleApplication`. Class names should be in Pascal case (first letter of each word capitlised, including the first letter), you can read more about naming and style conventions here (TODO).
 
-First, make a new file in your 'classes' folder. You should **always** name the file the same name as the class with *.lua* on the end. So, for this example, I'm naming the file *ExampleApplication.lua*.
+First, make a new file in your 'classes' folder. You should **always** name the file the same name as the class with *.lua* on the end. Not doing so can result in issues when something subclasses your subclass. So, for this example, I'm naming the file *ExampleApplication.lua*.
 
 You should ***never*** have more than one class in the same file. **Ever**. oeed will find you while you're sleeping and [Shia LaBeouf](https://www.youtube.com/watch?v=o0u4M6vppCI) you to a million pieces if you do.
 
@@ -105,17 +105,17 @@ class "ExampleApplication" extends "Application" {
 
 Let's examine what it's doing there. This explanation of the class system will be quite brief, there is a much more in-depth explanation on this page (TODO).
 
-`class` starts defining a class, it's like writing function or local. You then write the name of the class as a string (*not* a variable name like you would with a function or local). If your class is a subclass, it extends another class, you then write `extends` followed by a string with the name of the super class.
+`class` starts defining a class, it's like writing `function` or `local`. You then write the name of the class as a string (*not* a variable name like you would with a function or local). If your class is a subclass, it extends another class, you then write `extends` followed by a string with the name of the super class.
 
-You then follow the class definition with a table (this is required whether you need it or not). It defines properties for the class, so, for example, the width, name, etc. You do *not* define functions here. If your property starts without a value use `false`, not `nil`. There's good reasoning behind that, which is explained in that article.
+You then follow the class definition with a table (this is required whether you have properties to go in it or not). It defines properties for the class, for example, the width, name, etc. You do ***not*** define functions here. If your property starts without a value use `false`, not `nil`. There's good reasoning behind that, which is explained in that previously mentioned page.
 
-Back to our example. We defined two properties, `name` and `interfaceName`. As this is a subclass they override the values in `Application`. The `name` property defines the human readable name for the application. So, for example, if this application was Google Chrome the value for name would be *"Google Chrome"*. The next value, `interfaceName` is a bit less obvious. It is the name of the interface file that gets loaded when the application is started. We'll explain what interfaces are in the next section.
+Back to our example. We defined two properties, `name` and `interfaceName`. As this is a subclass, they override the values in `Application`. The `name` property defines the human readable name for the application. So, for example, if this application was Google Chrome the value for name would be *"Google Chrome"*. The next value, `interfaceName` is a bit less obvious. It is the name of the interface file that gets loaded when the application is started. We'll explain what interfaces are soon.
 
 ### Creating the startup file
 
-Okay I lied, there are three lines of normal script.
+Okay, I lied, there are three lines of normal script.
 
-This is something most of you should feel right at home with! As magical as Silica is, you need a good old basic Lua file to get the ball rolling. For this example I'm just going to call the file *startup*, but you can use whatever name you want, it's the file that, when called, will start your application.
+This is something most of you should feel right at home with! As magical as Silica is, you need a good old basic Lua file to get the ball rolling. For this example I'm just going to call the file *startup*, but you can use whatever name you want. It's the file that, when called, will start your application.
 
 ```lua
 dofile( "Silica" )
@@ -125,9 +125,10 @@ Application.load( "/application" )
 ExampleApplication():run( ... )
 ```
 
-`dofile` is running a prepackaged collection of files, in this case, Silica. It loads all the classes and adds it interfaces, themes, etc. accesable to the application. If you use the packaging tool, explain on this page (TODO), you can do the same with your own code. This allows you to make really easy to distribute and load frameworks and APIs.
+`dofile` is running a prepackaged collection of files, in this case, Silica. It loads all the classes and makes all the interfaces, themes, etc. accesable to the application. If you use the packaging tool, explain on this page (TODO), you can do the same with your own code. This allows you to make really easy to distribute and load frameworks and APIs.
 
 `Application.load` loads all the files in the folder specified, it does the same as dofile except rather than taking it from a prepackaged collection of files it loads it from a folder. It's okay to use either this or `dofile` in the distribution of your application, use whatever works best for you.
 
+*Note: you always use Application.load, not the name of your subclass. This is because it probably isn't even loaded when you're caling it.*
 
 That's it! Obviously, replace `ExampleApplication` if your subclass name is different. The `...` is important, it passes any command line arguments to the application.
