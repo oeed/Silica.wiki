@@ -138,14 +138,14 @@ function _G.print( ... )
 	h.write( tostring( ... or "" ) .. "\n" )
 	h.close()
 end
-
 ```
 
 `dofile` is running a prepackaged collection of files, in this case, Silica. It loads all the classes and makes all the interfaces, themes, etc. accesable to the application. If you use the packaging tool, explain on this page (TODO), you can do the same with your own code. This allows you to make really easy to distribute and load frameworks and APIs.
 
 `Application.load` loads all the files in the folder specified, it does the same as dofile except rather than taking it from a prepackaged collection of files it loads it from a folder. It's okay to use either this or `dofile` in the distribution of your application, use whatever works best for you.
 
-*Note: you always use Application.load, not the name of your subclass. This is because it probably isn't even loaded when you're caling it.*
+> #### A note on the use of Application.load
+> You always use Application.load, not the name of your subclass. This is because it probably isn't even loaded when you're caling it.
 
 That's it! Obviously, replace `ExampleApplication` if your subclass name is different. The `...` is important, it passes any command line arguments to the application.
 
@@ -183,7 +183,8 @@ Once again, the element type is the same as the class you are inserting. The nam
 
 You'll notice that, unlike regular XML, quotation marks are not required for an attribute value if there are no special characters or spaces, you can do that for both text and numbers.
 
-*Note: for all elements that do not support children (i.e. views within the view) you ***must*** make it an inline element (having the closing / within the original tag, think img tags in HTML). The only elements that support children are subclasses of `Container` (ApplicationContainer is one of them).*
+> #### A note regarding inline elements
+> For all elements that do not support children (i.e. views within the view) you ***must*** make it an inline element (having the closing / within the original tag, think img tags in HTML). The only elements that support children are subclasses of `Container` (ApplicationContainer is one of them).
 
 At this point you should be able to fire your program up and see your button! If something isn't working compare your file tree to mine or check the help page for information about to solve issues you're having:
 
