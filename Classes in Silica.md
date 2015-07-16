@@ -1,6 +1,6 @@
 # Classes in Silica
 
-Silica has an extremely powerful and advanced class system, rivalling some fully object oriented languages' systems. The Silica class system is heavily modelled off the Objective-C system, so if you've used that (or any other reasonable object oriented language really) you should feel right at home. Silica does not have a system like protocol/delegate/abstract classes or similar, however.
+Silica has an extremely powerful and advanced class system, rivalling some fully object oriented languages' systems. The Silica class system is heavily modelled off the Objective-C system, so if you've used that (or any other reasonable object oriented language really) you should feel right at home. Silica does not have protocol/delegate/abstract classes or similar, however.
 
 In a nutshell, the main features of Silica classes are:
 
@@ -48,7 +48,7 @@ local person = Person()
 
 > #### A note for people continuing from *Getting Started*
 > 
-> If you're following on from the *Getting Started* page you might not have anywhere you can actually run this code yet, so for now just add this code in your ExampleApplication (or whatever you named it) class after the table. Don't worry about what it means yet.
+> If you're following on from the *Getting Started* page you might not have anywhere you can actually run this code yet, so for now just add this code in your ExampleApplication (or whatever you named it) class after the table. It will run every time you start your program. Don't worry about what it means yet.
 > 
 > ```lua
 > function ExampleApplication:init()
@@ -120,7 +120,7 @@ Note that you always call and define instance functions with a colon, *not* a fu
 
 ### Static functions
 
-Static functions work in the opposite manner to instance functions. Rather than calling them on instances you call them on the class itself. What if you wanted to change all '`Person`s' (I'll be using that instead of people for consistency, ain't a typo). For example, we want all `Person`s to evolve to have three arms.
+Static functions work in the opposite manner to instance functions. Rather than calling them on instances you call them on the class itself. What if you wanted to change all `Person`s? For example, we want all `Person`s to evolve to have three arms.
 
 Static functions are defined in the same way as instance functions except rather than using a colon you use a full stop. In addition, you don't use `self`, instead you use the class.
 
@@ -138,3 +138,117 @@ As you might've been able to presume, you call static functions with a full stop
 Person.evolve()
 ```
 
+## Custom initialisers
+
+Custom initialisers allow you to pass arguments to the function you call to create an instance and do things with the values. In Objective-C this is the `init` function and PHP the `__construct` function; it's a common feature for object oriented languages.
+
+Initialisers are defined as follows:
+
+```lua
+function Person:initialise( firstName, lastName )
+	self.firstName = firstName
+	self.lastName = lastName
+end
+```
+
+Simply use `initialise` as the function name and do what you would for a normal instance function.
+
+In the `Person` example, the initialiser now allows the following. Notice how we don't need any extra code as we did previously.
+
+```lua
+local person = Person( "Oliver", "Cooper" )
+print( person.age ) -- 0
+print( person.firstName ) -- Oliver
+print( person.lastName ) -- Cooper
+```
+
+## Getters and setters
+
+If you've used Objective-C this concept should be very familiar to you. If you haven't they're not very difficult and make your code much neater.
+
+### Getters
+
+Getter functions are called when you want to 'get' the value of a property. If you look at the ComputerCraft APIs you'll see functions like `os.getComputerID`. Silica uses that same naming style for its getter functions, except rather than calling the function you simply get the value as you normally would.
+
+You create a getter function as below. The first letter after *get* is ***always*** capitalised. In this example, the getter for `firstName` is `getFirstName`. They are always instance functions.
+
+```lua
+function Person:getFirstName()
+	local firstName = self.firstName -- continuing from the previous example, this will be "Oliver"
+	return string.lower( firstName )
+end
+```
+
+If you index the property that the getter function is for (so the function `Person:getFirstName` is for `self.firstName`) it will be the value that is currently stored in the class.
+
+You can then manipulated the value, as was done in that example, making the string lowercase.
+
+Getter functions are called when you index your instance. This code will call the function we just defined (`getFirstName`)
+
+```lua
+-- this actually calls and returns the value of person:getFirstName.
+person.firstName -- oliver
+```
+
+You don't need to return the original value in any form if you don't want. For example, the following is completely valid.
+
+
+```lua
+function Person:getAge()
+	return os.clock() - self.birthTime
+end
+```
+
+Getter functions can also return multiple values as normal Lua functions are able to.
+
+> #### Warning on calling getter functions directly
+> 
+> You should ***never*** call a getter function directly. When indexing a property that has a getter it locks the system from calling the getter again when you index the property within the function.
+> 
+> Directly calling a getter function will result the getter in being called twice. Use the property notation, that's what the system is there for.
+> 
+> So, don't ***ever*** do this:
+> 
+> ```lua
+> local firstName = person:getFirstName() -- NOOOOO!!! BAD BAD BAD!
+> ```
+> 
+> Do this instead:
+> ```lua
+> local firstName = person.firstName -- Good!
+>  ```
+
+### Setters
+
+Setters do the opposite to getters. Rather than return the value they set value.
+
+As you'd predict, setters are defined like so, again capitalising the first letter after 'set'.
+
+```lua
+function Person:setLastName( lastName )
+	self.lastName = string.upper( lastName )
+end
+```
+
+The setter will then be called when you set the property, like below.
+
+```lua
+person.lastName = "Cooper"
+print( person.lastName ) -- COOPER
+```
+
+As with getters, you should ***never*** call the setter directly. Read the warning in the getter section for more details, the same principle applies.
+
+This is **bad**:
+
+```lua
+person:setLastName( "Cooper" ) -- Don't do this!!!!
+```
+
+This is **good**:
+
+```lua
+person.lastName = "Cooper" -- Do this!
+```
+
+As a result, you cannot have a setter with more than one argument. If you *need* to do that (and you probably don't) then make another function that sets the property.
