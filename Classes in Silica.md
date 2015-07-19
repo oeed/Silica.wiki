@@ -77,6 +77,28 @@ print( person.lastName ) -- Cooper
 
 However, that's a bit of a clumsy way to set a `Person`'s name every time we make one, especially if we have to do it a lot. We'll solve that in the next section after next.
 
+> #### A note regarding accessing properties
+> 
+> Where possible you should try and index instances (get their properties) as little as possible. While the same applies to normal Lua tables the effect is *significantly* greater in Silica. Due to the complexity of the class system there is a lot of code called each index.
+> 
+> So, instead of this:
+> ```lua
+> -- Don't do this
+> print( "Hello there, " .. person.firstName )
+> print( person.firstName .. ", you are " .. person.age .. " years old." )
+> ```
+> 
+> Do this:
+> 
+> ```lua
+> -- Do this
+> local firstName = person.firstName
+> print( "Hello there, " .. firstName )
+> print( firstName .. ", you are " .. person.age .. " years old." )
+> ```
+> 
+> Use the same name for the local variable as the property if you can. Setting the local variable won't set the property naturally though, careful not to make that mistake.
+
 ## Functions in classes
 
 The first thing you should be aware of with Silica classes - as with most object oriented class' functions - is there are two forms, instance and static functions.

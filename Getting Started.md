@@ -107,7 +107,7 @@ class "ExampleApplication" extends "Application" {
 }
 ```
 
-Let's examine what it's doing there. This explanation of the class system will be quite brief, there is a much more in-depth explanation on the [[Classes in Silica]] page (TODO).
+Let's examine what it's doing there. This explanation of the class system will be quite brief, there is a much more in-depth explanation on the [[Classes in Silica]] page.
 
 `class` starts defining a class, it's like writing `function` or `local`. You then write the name of the class as a string (*not* a variable name like you would with a function or local). If your class is a subclass, it extends another class, you then write `extends` followed by a string with the name of the super class.
 
