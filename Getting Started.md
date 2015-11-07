@@ -14,7 +14,7 @@ TODO
 
 ### 2. Setup Your Folder Structure
 
-Silica has a fairly straight forward folder structure, you can read about it in detail by looking at [[Folder Stucture]]. However, to keep this tutorial as simple as possible we won't go in to that.
+Silica has a fairly straight forward folder structure, you can read about it in detail by looking at the [[Folder Structure]] page. However, to keep this tutorial as simple as possible we won't go in to that.
 
 Your program will just need two folders, `classes` and `interfaces`. They should be in the same folder as the `Silica` file is. Your folder tree should look like this:
 ```
@@ -25,9 +25,10 @@ Silica
 
 ### 3. Subclassing Application
 
-Silica revolts entirely around classes. If you've never used object oriented programming before you might want to find some tutorials for a more common object oriented language. None of the documentation will outline how to use object oriented programming, only features of Silica, so you're best learning elsewhere.
+Silica has an amazing class engine. You can read more about them on the [[Classes]] page, but the most important thing to know is **normal Lua script conventions are impossible**. You **must use classes**. Trust me, it makes for far neater and maintainable code.
 
-Silica has an amazing class engine. You can read more about them on the [[Classes]] page, but the most important thing to know is **regular Lua script file are impossible**. You **must use classes**. Trust me, it makes for far neater and maintainable code.
+> ##### Note
+> Silica revolves entirely around classes. If you've never used object oriented programming before you might want to find some tutorials for a more common object oriented language. None of the documentation will outline how to use object oriented programming, only features of Silica, so you're best learning elsewhere.
 
 #### Create the Subclass' File
 
@@ -37,7 +38,7 @@ The first thing you always need to do when creating a Silica application is to s
 > 
 > The `Application` class (and hence, your subclass) is in charge of receiving events from the computer (it is the one that calls os.pullEvent). It is also in charge of changing and loading the interface.
 
-Create a new file in the `classes` folder called `ExampleApplication.lua`, or another name of your choosing. Do note, however, class names should be in Pascal case. You can read more about this in the [[Style Guide]]].
+Create a new file in the `classes` folder called `ExampleApplication.lua`, or another name of your choosing. Do note, however, class names should be in Pascal case. You can read more about this in the [[Style Guide]].
 
 ![Creating a new class](http://puu.sh/iXxea/61ef1b9cca.png)
 
@@ -63,7 +64,7 @@ So, what's this doing?
 2. `extends` states that we are subclassing `Application`. In circumstances where you are not subclassing this can be omitted.
 3. The properties table is the supplied. This declares all the properties (i.e., variables each class instance will have). Functions should **not** be here. This is always needed, even if you don't have any properties.
 
-That's a _very_ brief outline of what's happening, you can read in far more in-depth explanation on the [[Classes in Silica]] page.
+That's a _very_ brief outline of what's happening, you can read in far more in-depth explanation on the [[Classes]] page.
 
 #### The Class' Properties
 
@@ -75,7 +76,7 @@ You'll notice that we have two properties in the *properties table*. They are bo
 
 ### 4.Creating the Startup File
 
-Running your programs requires one 'normal' script file. Call this file whatever you what you'll type in to the shell to start it. Alternatively, call it `startup`.
+Running your programs requires one 'normal' script file. Call this file whatever you what to type in to the shell to start it. Alternatively, call it `startup` so it will run when the computer turns on.
 
 Enter this code in to that file.
 
@@ -87,14 +88,14 @@ Application.load( "/" )
 ExampleApplication():run( ... )
 ```
 
-`dofile` loads the prepackaged Silica classes, themes and other goodies. Make sure you always use `dofile`, `os.loadAPI` **will not work!**
+`dofile` loads the prepackaged Silica classes, themes and other goodies. Make sure you always use `dofile`, using `os.loadAPI` **will not work!**
 
-`Application.load` loads all of your classes (**not** `ExampleApplication`, that isn't loaded yet!) The supplied string is the folder to load from, in this case root. If you files are in another folder change theis.
+`Application.load` loads all of your classes. Do **not** use `ExampleApplication.load`, that isn't loaded yet! The supplied string is the folder to load from, in this case root. If you files are in another folder change this.
 
 > ##### Note
 > Loading via `Application.load` is ideal for development and released programs, but if you want to release your program as a single file you can also use a Silica package, look at the [[Packages]] page for how to do that.
 
-`ExampleApplication():run( ... )` creates an instance of your `Application` subclass and then runs it. The `...` are the command line arguments and should be passed, these can be useful for programs that open files, for example.
+`ExampleApplication():run( ... )` creates an instance of your `Application` subclass and then runs it. The `...` are the command line arguments given to your program and should always be used. These can be useful for programs that open files, for example.
 
 #### Testing Time!
 
@@ -115,7 +116,7 @@ In Silica, interfaces are defined using an XML subset (Silica Markup Langauge), 
 
 #### Creating the .sinterface File
 
-Create a file called `example.sinterface` in the `interfaces` folder you created earlier. Your application will load the interface file named whatever value you used for the `interfaceName` property, in this case `example`. Make sure you change the name if needed.
+Create a file called `example.sinterface` in the `interfaces` folder you created earlier. Your application will load the interface file named whatever value you used for the `interfaceName` property, in this case `example`. Make sure you change the name if you used another value.
 
 Interface markup files are pretty simple, but again, we'll only mention the bare specifics. If you want to read more about interfaces, check out the [[Interfaces]] page.
 
@@ -138,7 +139,7 @@ As you can probably guess, this will add a button that says 'Hello World!'
 
 Trying firing up your program now. If everything's correct you should see a button!
 
-TODO
+![Your button!](http://puu.sh/ldfuq/aa197addf4.png)
 
 If something isn't working, try to figure out what's wrong based on the error and look back over the tutorial. If you're still lost [[Get Help]].
 
@@ -152,7 +153,7 @@ Once you've sorted that out, try to figure out how to add a label to your interf
 
 That's it for the Getting Started guide. Hopefully you've got a grasp on how to make a really basic program.
 
-From here you can do anything! The next IDE? The best image editor 16 colours have ever seen? Tt's up to you!
+From here you can do anything! The next IDE? The best image editor 16 colours have ever seen? It's up to you!
 
 There are endless of things you can do with Silica. To get started, I would take a look at the basic sections of each of these pages (probably in this order) and then move on to specific areas you want to know more about.
 
