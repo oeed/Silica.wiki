@@ -1,12 +1,12 @@
 # Classes in Silica
 
-Silica has an extremely powerful and advanced class system, rivalling some fully object oriented languages' systems. The Silica class system is heavily modelled off the Objective-C system, so if you've used that (or any other reasonable object oriented language really) you should feel right at home. Silica does not have protocol/delegate/abstract classes or similar, however.
-
+Silica has an extremely powerful and advanced class system, rivalling some fully object oriented languages' systems. The Silica class system is heavily modelled off the Objective-C system, so if you've used that (or any other reasonable object oriented language really) you should feel right at home.
 In a nutshell, the main features of Silica classes are:
 
 - Inheritance, of course
 - Getters and Setters
 - The ability to access and call functions on super
+- Interfaces (a.k.a protocols and abstract classes)
 - Using the class as a function to initialise an instance
 - A few small functions that help you do things quicker and easier
 

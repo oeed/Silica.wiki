@@ -1,3 +1,6 @@
-Welcome to the Silica wiki!
+Silica Documentation
+====================
 
-Here you can learn how to make your own Silica applications.
+Welcome to the wonderful world of Silica!
+
+If you're a first time Silica developer check out [[Getting Started]].
