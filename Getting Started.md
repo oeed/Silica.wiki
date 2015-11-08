@@ -1,5 +1,3 @@
-# Getting Started
-
 So, you want to make a Silica application? Good choice. If you need a bit more convincing of why Silica is awesome before you get started, check out [[Why Silica?]]
 
 Creating a Barebones Application

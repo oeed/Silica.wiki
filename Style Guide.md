@@ -81,7 +81,7 @@ Classes should be defined with spaces between each token. If the class extends a
 
 The properties should then proceed the last interface. The first curly bracket should be on the same line as the class definition. Empty lines should be at the start and end of the table.
 
-Associated properties should be grouped together, separated by an empty line.
+Associated properties should be grouped together, separated by an empty line. Properties should be separated with a semicolon after each item.
 
 Empty lines should be above and below the class definition. The last and first lines of a file should be new lines.
 
@@ -143,9 +143,12 @@ function Class.static()
 function Class.staticFunction()
 ```
 
-### Doc comments
+Commenting
+----------
 
-All public functions (and private if you feel like it or it's not obvious) should have comments above them in the structure below. If no return value or arguments are specificed simply ommit the line.
+### Doc Comments
+
+All public functions (and private if you feel like it or it's not obvious) should have comments above them in the structure below. If no return value or arguments are specified simply omit the line.
 ```lua
 --[[
 	@instance
@@ -160,41 +163,56 @@ function Class:functionName( arg1 )
 end
 ```
 
-Enum values in doc comments should be specified by the name of the table that holds it. Using ... should simply be writte as such.
+Enum values in doc comments should be specified by the name of the table that holds it. Using ... should simply be write as such.
 ```lua
 --[[
-	@param [Animation.easing] easing -- the easing function of the animation
+	@param [Animation.easings] easing -- the easing function of the animation
 	@param ... -- the arguments
 ]]
-```
+``
 
-### File structure
+File Structure
+--------------
 
-In source files, locals should be defined at the top, followed by classes, then the class' methods. Class methods should be defined using colon syntax. For example,
+In source files, locals should be defined at the top, followed by classes, then the class' methods.
+
+An empty line should be left at the top and bottom of files, just to make it look a bit "prettier".
+
 
 ```lua
+
 local function printInfo( ... )
 	print( "Info: ", ... )
 end
 
 class "MyClass" {
+
 	name = "Object";
+	
 }
 
 function MyClass:printInfo()
 	printInfo( self.name )
 end
-```
 
-### Miscellaneous things
+``
+
+Miscellaneous
+-------------
 
 `"` should be used to define strings, not `'`
 
-A blank line should be left at the top and bottom of files, just to make it look a bit "prettier".
+Brackets should have spaces between the brackets and it's contents. All mathematical symbols should have spaces surrounding them.
 
-English spelling should be used (not American-English), so "colour" instead of "color", "grey" instead of "gray".
+```lua
+exampleFunction( argumentOne, argumentTwo )
+three = ( 2 + 4 ) / 2
+```
 
-### Helpful Regexes
+Helpful Regexes
+---------------
+
+These are a bunch of regexes I've found useful for fixing mistakes, feel free to use them or ad other ones.
 
 Replace single quotes with double:
 ```
@@ -218,4 +236,11 @@ Find event functions that don't return true or false
 
 ```
 function \w+:on.*\)\n(.*(?<!return false)(?<!return true)\n)*?end
+```
+
+Indent list of files for use in pages:
+```
+Terminal: cd ?; find . -type f
+Find: \.\/(.*?\/)(.*?\/)?(.*?\/)?(.*?\/)?(.*?\/)?(.*?\/)?(.*?\/)?(?<name>\w+)\.lua
+Replace: 
 ```
