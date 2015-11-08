@@ -1,14 +1,14 @@
 Superclass
-==========
+----------
 [[View]]
 
 Interfaces
-==========
+----------
 - [[IExampleOne]]
 - [[IExampleTwo]]
 
 Properties
-==========
+----------
 *This does not include properties set by the superclass.*
 
 #### `name` – *type*
@@ -23,13 +23,11 @@ Default value: `false`
 
 Default value: `false`
 
----------------
-
 Functions
-==========
+---------
 
 #### `:functionName`
-*Property description goes here*
+*Function description goes here*
 
 ##### Arguments
 1. **`name` – *type*** – *Description goes here*
@@ -38,7 +36,5 @@ Functions
 ##### Return Values
 1. **`name` – *type*** – *Description goes here*
 
----------------
-
 Examples and References
-=======================
+-----------------------
