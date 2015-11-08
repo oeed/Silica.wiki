@@ -23,7 +23,8 @@ In a nutshell, the main features of Silica classes are:
 - Using the class as a function to initialise an instance
 - A few small functions that help you do things quicker and easier
 
-## Defining a class and properties
+Defining a Class and Properties
+-------------------------------
 
 Silica classes are created using a special syntax:
 
@@ -39,7 +40,7 @@ Properties are values specific to a class' instance, for example, things like a 
 
 You should also ***never*** use `nil` as a property value, instead use `false`. This is because indexing (getting the value of) `nil` values causes the system to assume that you didn't set the value and will look in the super classes (more on those soon).
 
-### Example
+## Example
 
 Lets make a `Person` class. Each `Person` will have a first name, last name and age. We don't want a `Person` instance to have a first or last name when it starts, because not all people have the same name when they are created, so well'll use `false` as the starting value *(not nil!)*. However, all people are 0 years old when they are born, so we can use that as a default property.
 
@@ -112,11 +113,12 @@ However, that's a bit of a clumsy way to set a `Person`'s name every time we mak
 > 
 > Use the same name for the local variable as the property if you can. Setting the local variable won't set the property naturally though, careful not to make that mistake.
 
-## Functions in classes
+Functions in classes
+-----------------------
 
 The first thing you should be aware of with Silica classes - as with most object oriented class' functions - is there are two forms, instance and static functions.
 
-### Instance functions
+## Instance functions
 
 Instance functions are functions you call on an instance (for example, our person called 'Oliver' in the previous example). They do and/or get specific things to or from the instance. For example, making the person walk forward. You're not making *all* people move forward, just Oliver.
 
@@ -131,7 +133,7 @@ end
 
 Simply use the class name and function name separated by a colon (`:`). You don't need to include `self` in the function arguments, Lua does that for you.
 
-#### Calling an instance function
+### Calling an instance function
 
 To call an instance function you simply call it like you probably have with other Lua object oriented system.
 
@@ -153,7 +155,7 @@ Note that you always call and define instance functions with a colon, *not* a fu
 > }
 > ```
 
-### Static functions
+## Static functions
 
 Static functions work in the opposite manner to instance functions. Rather than calling them on instances you call them on the class itself. What if you wanted to change all `Person`s? For example, we want all `Person`s to evolve to have three arms.
 
@@ -165,7 +167,7 @@ function Person.evolve()
 end
 ```
 
-#### Calling a static function
+### Calling a static function
 
 As you might've been able to presume, you call static functions with a full stop, not a colon. You also call it on the class, *not* and instance (make sure you don't do that).
 
@@ -173,7 +175,8 @@ As you might've been able to presume, you call static functions with a full stop
 Person.evolve()
 ```
 
-## Custom initialisers
+Custom Initialisers
+-------------------
 
 Custom initialisers allow you to pass arguments to the function you call to create an instance and do things with the values. In Objective-C this is the `init` function and PHP the `__construct` function; it's a common feature for object oriented languages.
 
@@ -197,11 +200,12 @@ print( person.firstName ) -- Oliver
 print( person.lastName ) -- Cooper
 ```
 
-## Getters and setters
+Getters and Setters
+-------------------
 
 If you've used Objective-C this concept should be very familiar to you. If you haven't they're not very difficult and make your code much neater.
 
-### Getters
+## Getters
 
 Getter functions are called when you want to 'get' the value of a property. If you look at the ComputerCraft APIs you'll see functions like `os.getComputerID`. Silica uses that same naming style for its getter functions, except rather than calling the function you simply get the value as you normally would.
 
@@ -253,7 +257,7 @@ Getter functions can also return multiple values as normal Lua functions are abl
 > local firstName = person.firstName -- Good!
 >  ```
 
-### Setters
+## Setters
 
 Setters do the opposite to getters. Rather than return the value they set value.
 

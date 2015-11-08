@@ -20,7 +20,7 @@ Contents
 
 --------
 
-*This page refers to coding styles. For interface style guidelines look at the [[Interfaces]] page.*
+*This page refers to coding and file naming styles. For interface style guidelines look at the [[Interfaces]] page.*
 
 Why is Using a Consistent Style Important?
 ==========================================
@@ -34,7 +34,7 @@ Good question. If you ask me, these are the main reasons:
 No one is going to force you to stick to all of these (although Silica enforces some of them). Some might seem a bit excessive, but that's how Silica is coded, and how we believe Silica programs should also be coded.
 
 Variable Naming
-==============
+===============
 
 ## Classes
 
@@ -92,6 +92,29 @@ British spelling **must** always be used (i.e., colour not color, centre not cen
 local colour = Graphics.colours.RED
 MyClass.fillColour
 ```
+
+File Naming
+===========
+
+## Classes
+
+Classes **must** be have the same name as the class they define with the *.lua* extension and must be in the *class* folder. You **must** not define more than one class per file.
+
+> ##### Note
+> The reasoning for these restrictions is to allow Silica to easily find classes when `extends` is called. There is a chance that the class being extended is not loaded. When this occurs Silica simply finds the file with the same name as the class being extended. Besides, it makes your code much tidier.
+
+*MyClass.lua*
+```lua
+
+class "MyClass" {
+
+}
+
+```
+
+## Themes and Interfaces
+
+Theme and interfaces should be entirely in lowercase. There are not hard set rules in place and, unlike classes, errors will not be thrown when you do not comply. However, it is convention and should be used.
 
 Class Defining
 ==============
@@ -169,7 +192,7 @@ Commenting
 
 All public functions (and private if you feel like it or it's not obvious) should have comments above them in the structure below. If no return value or arguments are specified simply omit the line.
 ```lua
-==[[
+--[[
 	@instance
 	@desc A reasonable description of what the function does
 	@param [number] arg1 == a description of what the variable is
@@ -184,11 +207,11 @@ end
 
 Enum values in doc comments should be specified by the name of the table that holds it. Using ... should simply be write as such.
 ```lua
-==[[
+--[[
 	@param [Animation.easings] easing == the easing function of the animation
 	@param ... == the arguments
 ]]
-``
+```
 
 File Structure
 ==============
@@ -250,6 +273,7 @@ Replace @instance comments on :initialise functions with @constructor:
 ```
 Find: (?s)(\n\n==\[\[\n\t@)instance((.+):initialise\()
 Replace: $1constructor$2
+```
 
 Find event functions that don't return true or false
 
