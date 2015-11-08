@@ -5,6 +5,6 @@ Silica Documentation
 
 Welcome to the wonderful world of Silica!
 
-To get a quick idea about what makes Silica development different, take a look at the [[Why Silica]] page.
+To get a quick idea about what makes Silica development different, take a look at the [[Why Silica?]] page.
 
 If you're a first time Silica developer check out [[Getting Started]].
