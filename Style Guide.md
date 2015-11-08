@@ -1,10 +1,29 @@
-Silica Style Guideline
-======================
+Contents
+========
+
+- [Why is Using a Consistent Style Important?][why-is-using-a-consistent-style-important]
+- [Variable Naming][variable-naming]
+	- [Classes][classes]
+	- [Interfaces][interfaces]
+	- [Local Variables and Class Properties][local-variables-and-class-properties]
+	- [Constants and Enums][constants-and-enums]
+	- [Spelling][spelling]
+- [Class Defining][class-defining]
+- [Function Defining and Calling][function-defining-and-calling]
+	- [Defining Class Functions][defining-class-functions]
+	- [Calling Class Functions][calling-class-functions]
+	- [Function call/definition syntax][function-calldefinition-syntax]
+- [Commenting][commenting]
+	- [Doc Comments][doc-comments]
+- [Miscellaneous][miscellaneous]
+- [Helpful Regexes][helpful-regexes]
+
+--------
 
 *This page refers to coding styles. For interface style guidelines look at the [[Interfaces]] page.*
 
 Why is Using a Consistent Style Important?
-------------------------------------------
+==========================================
 
 Good question. If you ask me, these are the main reasons:
 
@@ -15,9 +34,9 @@ Good question. If you ask me, these are the main reasons:
 No one is going to force you to stick to all of these (although Silica enforces some of them). Some might seem a bit excessive, but that's how Silica is coded, and how we believe Silica programs should also be coded.
 
 Variable Naming
---------------
+==============
 
-### Classes
+## Classes
 
 Classes should be Pascal case; starting with an upper case letter with each other word also starting with an upper case letter.
 
@@ -26,7 +45,7 @@ class "MyClass"
 class "ClassTwo"
 ```
 
-### Interfaces
+## Interfaces
 
 Interfaces should follow the class naming style, but must be proceeded with an upper case 'I' (as in I for India).
 
@@ -34,7 +53,7 @@ Interfaces should follow the class naming style, but must be proceeded with an u
 interface "IMyInterface"
 ```
 
-### Local Variables and Class Properties
+## Local Variables and Class Properties
 
 Local variables (including local functions) and class properties should always use camel case; starting with a lower case letter with each other word starting with an upper case letter.
 
@@ -43,7 +62,7 @@ local variableOne
 MyClass.variableTwo
 ```
 
-### Constants and Enums
+## Constants and Enums
 
 Enums and constants should be capitalised and words should be separated using underscores.
 
@@ -65,7 +84,7 @@ class "MyClass" {
 }
 ```
 
-### Spelling
+## Spelling
 
 British spelling **must** always be used (i.e., colour not color, centre not center). [[Classes#aliases|Aliases]] for class properties should also be made to allow for accessing the properties via. American spelling.
 
@@ -75,7 +94,7 @@ MyClass.fillColour
 ```
 
 Class Defining
---------------
+==============
 
 Classes should be defined with spaces between each token. If the class extends another class, the extends call must occur immediately after the class name. Any interfaces implemented should then proceed the super class. A class cannot extend more than one class, but it can implement multiple interfaces.
 
@@ -98,19 +117,19 @@ class "MyClass" extends "SuperClass" implements "IInterfaceOne" implements "IInt
 ```
 
 Function Defining and Calling
------------------------------
+=============================
 
-### Defining Class Functions
+## Defining Class Functions
 
 Class functions should always be defined using the class name and colon syntax. Functions must **never** be defined in the properties table. Class functions cannot be defined outside of the class' own file.
 
 ```lua
 function MyClass:exampleFunction( argumentOne, argumentTwo )
-	-- program content
+	== program content
 end
 ```
 
-### Calling Class Functions
+## Calling Class Functions
 
 Functions called on an instance of a class (i.e. you've called `MyClass()`) should use the colon syntax.
 
@@ -127,7 +146,7 @@ MyClass.staticFunction()
 
 
 
-### Function call/definition syntax
+## Function call/definition syntax
 
 All function calls and definitions must have spaces on either side of the arguments.
 ```lua
@@ -144,19 +163,19 @@ function Class.staticFunction()
 ```
 
 Commenting
-----------
+==========
 
-### Doc Comments
+## Doc Comments
 
 All public functions (and private if you feel like it or it's not obvious) should have comments above them in the structure below. If no return value or arguments are specified simply omit the line.
 ```lua
---[[
+==[[
 	@instance
 	@desc A reasonable description of what the function does
-	@param [number] arg1 -- a description of what the variable is
-	@param [View] arg2 -- a description of what the variable is
-	@param [class] arg3 -- a description of what the variable is
-	@return [type] returnedValue -- a description of what the variable is
+	@param [number] arg1 == a description of what the variable is
+	@param [View] arg2 == a description of what the variable is
+	@param [class] arg3 == a description of what the variable is
+	@return [type] returnedValue == a description of what the variable is
 ]]
 function Class:functionName( arg1 )
 	return returnedValue
@@ -165,14 +184,14 @@ end
 
 Enum values in doc comments should be specified by the name of the table that holds it. Using ... should simply be write as such.
 ```lua
---[[
-	@param [Animation.easings] easing -- the easing function of the animation
-	@param ... -- the arguments
+==[[
+	@param [Animation.easings] easing == the easing function of the animation
+	@param ... == the arguments
 ]]
 ``
 
 File Structure
---------------
+==============
 
 In source files, locals should be defined at the top, followed by classes, then the class' methods.
 
@@ -198,7 +217,7 @@ end
 ``
 
 Miscellaneous
--------------
+=============
 
 `"` should be used to define strings, not `'`
 
@@ -210,7 +229,7 @@ three = ( 2 + 4 ) / 2
 ```
 
 Helpful Regexes
----------------
+===============
 
 These are a bunch of regexes I've found useful for fixing mistakes, feel free to use them or ad other ones.
 
@@ -229,7 +248,7 @@ Replace: ( $1 )
 Replace @instance comments on :initialise functions with @constructor:
 
 ```
-Find: (?s)(\n\n--\[\[\n\t@)instance((.+):initialise\()
+Find: (?s)(\n\n==\[\[\n\t@)instance((.+):initialise\()
 Replace: $1constructor$2
 
 Find event functions that don't return true or false

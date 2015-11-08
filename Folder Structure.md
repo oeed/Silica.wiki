@@ -1,5 +1,16 @@
-Silica's Folder Structure
-=========================
+Contents
+========
+
+- [Structure Within Folders][structure-within-folders]
+	- [Examples][examples]
+- [Main Folder Roles][main-folder-roles]
+	- [classes][classes]
+	- [fonts][fonts]
+	- [interfaces][interfaces]
+	- [resources][resources]
+	- [miscellaneous][miscellaneous]
+
+--------
 
 Silica uses a special folder structure for files based upon the type of file. Files not in these folders won't do anything, but you should avoid doing so.
 
