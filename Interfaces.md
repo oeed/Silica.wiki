@@ -5,6 +5,25 @@ Interfaces are an integral part of Silica. They make your code considerably clea
 Contents
 ========
 
+- [Creating an Interface File](#creating-an-interface-file)
+    - [XML Structure](#xml-structure)
+    - [Creating an](#Application)
+    - [Using](#Container)
+- [Using Multiple Interfaces](#using-multiple-interfaces)
+    - [Use Cases](#use-cases)
+    - [Changing Interface](#changing-interface)
+- [Managing an Interface's Content](#managing-an-interfaces-content)
+    - [Subclassing](#ApplicationContainer)
+- [](#InterfaceOutlet)
+    - [Linking Views](#linking-views)
+    - [Using Linked Views](#using-linked-views)
+    - [Targeting Multiple](#View)
+    - [How](#InterfaceOutlet)
+- [Container Subclass Interfaces](#container-subclass-interfaces)
+    - [Use Cases](#use-cases-1)
+    - [Usage](#usage)
+
+
 This page will go in to great detail about Silica interfaces, how to use them, how they work and how you should design them. If you're just starting it's probably best to just read the first few sections and brush up on the other basic components of Silica first before you get to the rest.
 
 Creating an Interface File
@@ -51,7 +70,7 @@ Interfaces can only have **one** root node and this root node **must** represent
 </ApplicationContainer>
 ```
 
-Creating an Application Interface
+Creating an [[Application]] Interface
 ---------------------------------
 
 Every [[Application]] must have at least one interface file. The interface file that is loaded when the [[Application]] starts is defined by the [[Application]]'s `interfaceName` property. This property must be a string with the name of the interface file without the extension.
@@ -70,7 +89,7 @@ The [[theme|Themes]] of the interface can be defined using [[ApplicationContaine
 </ApplicationContainer>
 ```
 
-Using Containers
+Using [[Container]]s
 ----------------
 
 [[Container]] is a subclass of [[View]] that can hold other [[View]] instances within itself. When a [[View]] is within a [[Container]] its coordinates are relative to the [[Container]].
@@ -111,7 +130,7 @@ Whilst there are many, many situations where using multiple interfaces could be 
 - A settings page
 - A menu page with sub-pages
 
-Smartphones do this a lot due to their smaller screen size, which is also why they're particular useful in Silica. Think of the list of conversations and the individual conversation in a messaging app as separate interfaces.
+Smartphones do this a lot due to their smaller screen size, which is also why they're particular useful in Silica. Think of the list of conversations and the individual conversation in a messaging app as separate interface files.
 
 Changing Interface
 ------------------
@@ -127,11 +146,11 @@ self.application.interfaceName = "secondinterface"
 As each interface can define which theme it wants to use you can have different themes for different sections of your application.
 
 
-Managing an Interface
-=====================
+Managing an Interface's Content
+===============================
 *(i.e., subclassing `ApplicationContainer`)*
 
-If you are using multiple interfaces or doing anything with the [[View]]s in the interface you should never put code that manipulates the [[View]]s or the interface in classes such as your [[Application]] subclass. This results in messy code that is prone to cause bugs and does not allow for future additions easily.
+If you are using multiple interfaces or doing anything with the [[View]]s in the interface you should never put code that manipulates the [[View]]s of the interface in classes such as your [[Application]] subclass. This results in messy code that is prone to cause bugs and does not allow for future additions easily as it has to accommodate for multiple interfaces.
 
 Subclassing [[ApplicationContainer]]
 ------------------------------------
@@ -164,7 +183,7 @@ Anything code that is specific to each interface should be in your [[Application
 
 You may want to attach a [[ReadyInterfaceEvent]] handle to your subclass to run code when it opens.
 
-Interface Outlets
+[[InterfaceOutlet]]s
 =================
 
 [[InterfaceOutlet]]s provide a really easy way to access the [[View]]s you create in your interface files.
@@ -215,6 +234,10 @@ class "MyApplicationContainer" extends "ApplicationContainer" {
 
 }
 ```
+
+> ##### Note
+> If there is more than one [[View]] with the same identifier the first [[View]] that is found will be used. If you want to link to multiple [[View]]s with the same identifier look at the [Targeting Multiple Views](#targeting-multiple-views) section.
+
 Using Linked Views
 ------------------
 
@@ -248,4 +271,75 @@ function MyApplicationContainer:onOkayButton( event )
     -- or this, it's identical
     self.okayButton.text = "Clicked!"
 end
+```
+
+Targeting Multiple [[View]]s
+----------------------------
+
+### Linking
+
+If you have a group of [[View]]s you want to access you can pass `true` as the second argument to the [[InterfaceOutlet]] constructor. If the property uses the same name as the identifier you can either use `nil` for the first argument or just enter the identifier string. Generally you should use a plural for the property name to indicate it is linked to multiple views.
+
+```lua
+okayButtons = InterfaceOutlet( "okayButton", true )
+```
+
+### Using
+
+
+
+How [[InterfaceOutlet]]s Work
+-----------------------------
+
+This section is not necessary for learning how to use Silica, but it might help if you're a little unsure about to use [[InterfaceOutlet]]s. It also might just be interesting to know how one of the more intriguing aspects of Silica works.
+
+### 1. Property Linkage
+
+When the property is set in the class' properties table using `okayButton = InterfaceOutlet()` the outlet is added to a list of [[InterfaceOutlet]]s the class has.
+
+### 2. Container Initialisation
+
+When the [[Container]] that links the [[View]] is initialised it starts monitoring changes to its children.
+
+### 3. View Insertion
+
+When the [[Container]] has a child [[View]] inserted (usually when the interface is being loaded) it will check to see if the identifier of the [[View]] matches any of its outlets. If it does it will set the value of the desired property of the [[Container]] to the [[View]].
+
+### 4. View Removal
+
+If the [[View]] is removed from the [[Container]] the link will be broken and the value of the property will be reverted back to `false`. If another view is added with the identifier it will be linked up instead.
+
+Container Subclass Interfaces
+=============================
+
+In addition to having interfaces that are applied to the entire [[Application]] you can also load pre-specified interfaces in to any [[Container]] subclass.
+
+Use Cases
+---------
+
+The main situation of when you would want to do this is if you have created a [[Container]] subclass that always needs to have a certain interface. For example, the [[Window]] class uses this to load the close, minimise, etc. buttons and the title [[Label]] without any code.
+
+Always **avoid** manually coding in interfaces in to your subclasses. It's messy, uses far more code than you would otherwise use and doesn't allow for easy modification or  readability.
+
+Usage
+-----
+
+The usage for this is essentially identical to the method you use for [[ApplicationContainer]] interfaces; it uses most of the same code.
+Simply set the `interfaceName` property to the name of the interface file you want to use for your subclass.
+
+Rather than using [[ApplicationContainer]] for the root node you will obviously need to use your [[Container]] subclass. You can also set properties that, unless overriden, will be used in when the [[Container]] is used in other interfaces.
+
+```lua
+class "ExampleContainer" extends "Container" {
+
+	interfaceName = "examplecontainer";
+	
+}
+```
+
+*examplecontainer.sinterface*
+```xml
+<ExampleContainer width=30 height=14>
+	<Button x=4 y=1 text="Hello"/>
+</ExampleContainer>
 ```
