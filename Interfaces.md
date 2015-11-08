@@ -56,7 +56,7 @@ Creating an Application Interface
 
 Every [[Application]] must have at least one interface file. The interface file that is loaded when the [[Application]] starts is defined by the [[Application]]'s `interfaceName` property. This property must be a string with the name of the interface file without the extension.
 
-So, to use the interface file 'myinterface.sinterface', you would assign the value of `interfaceName` to "myinterface".
+So, to use the interface file 'myinterface.sinterface', you would set the value of `interfaceName` to "myinterface".
 
 The root node of [[Application]] interface files must be [[ApplicationContainer]] or a subclass of [[ApplicationContainer]].
 
@@ -126,11 +126,43 @@ self.application.interfaceName = "secondinterface"
 
 As each interface can define which theme it wants to use you can have different themes for different sections of your application.
 
-<!-- TODO: this could probably have a better title -->
-Managing an Interface (i.e., subclassing `ApplicationContainer`)
-======================
 
-TODO
+Managing an Interface
+=====================
+*(i.e., subclassing `ApplicationContainer`)*
+
+If you are using multiple interfaces or doing anything with the [[View]]s in the interface you should never put code that manipulates the [[View]]s or the interface in classes such as your [[Application]] subclass. This results in messy code that is prone to cause bugs and does not allow for future additions easily.
+
+Subclassing [[ApplicationContainer]]
+------------------------------------
+
+The best method to use in the situations described above is to subclass [[ApplicationContainer]]. Go ahead and create a new subclass now.
+
+### Naming [[ApplicationContainer]] Subclasses
+As described in the [[Style Guide]], subclasses of [[Container]] should keep the name of the extended class at the end of the name. You should use a name for each [[ApplicationContainer]] subclass that accurately describes its interface.
+
+For example, the [[ApplicationContainer]] subclass for your settings page should be called `SettingsApplicationContainer`. If you only have one [[ApplicationContainer]] subclass use the name of the application; for example, `PhotoshopApplicationContainer`.
+
+### Loading the Subclass
+
+You will have noticed in previous interface files you have made the root element has been [[ApplicationContainer]]. This time you will instead want to use the name of your subclass.
+
+*settings.sinterface*
+```xml
+<SettingsApplicationContainer>
+
+</SettingsApplicationContainer>
+```
+
+Now whenever the 'settings' interface file is loaded by your [[Application]], rather than using a plain [[ApplicationContainer]] the [[SettingsApplicationContainer]] will be used.
+
+### Using the Subclass
+
+Anything code that is specific to each interface should be in your [[ApplicationContainer]] subclass. As a general rule you should never use the same class for multiple interfaces.
+
+[[InterfaceOutlet]]s, explained next, are a common use of [[ApplicationContainer]] subclasses.
+
+You may want to attach a [[ReadyInterfaceEvent]] handle to your subclass to run code when it opens.
 
 Interface Outlets
 =================
@@ -174,7 +206,7 @@ This will link a child [[View]] with "identifier" as its `identifier` to the pro
 
 ----
 
-It is generally advisable for clarity to use the `identifier` as the property name. When this is the case you can omit the `identifier` string in the properties table.
+It is generally advisable for clarity to use the `identifier` as the property name. When this is the case you can omit the `identifier` from the [[InterfaceOutlet]] connection call.
 
 ```lua
 class "MyApplicationContainer" extends "ApplicationContainer" {
@@ -183,13 +215,37 @@ class "MyApplicationContainer" extends "ApplicationContainer" {
 
 }
 ```
+Using Linked Views
+------------------
 
-Now whenever you access `self.okayButton` the 'Okay' [[Button]] will will be linked. For example, you could change the location of the [[Button]].
+> ##### Note
+> It is important to note that before the desired [[View]] is added to the [[Container]] the value of the property will be `false`. During functions such as `:initialise` children have not yet been added and as such no [[InterfaceOutlet]]s will be linked. If you want to use a linked [[View]] as soon as possible use add a handle for the [[ReadyInterfaceEvent]].
+
+### Getting and Setting Properties
+
+Once you link a [[View]] the property will be a reference to that [[View]]. Continuing the 'okayButton' example, `self.okayButton` will be the your 'Okay' [[Button]]'s instance.
+
+You can then get and set properties. For example, you could change the location of the [[Button]] and get its text.
 
 ```lua
 self.okayButton.x = 100
 ```
 
-> ##### Note
-> It is important to note that before the desired [[View]] is added to the [[Container]] the value of the property will be `false`. During functions such as `:initialise` children have not yet been added and as such no [[InterfaceOutlet]]s will be linked. If you want to use a linked [[View]] as soon as possible use add a handle for the [[ReadyInterfaceEvent]].
+```lua
+local text = self.okayButton.text -- the variable 'text' now has the value of "Okay"
+```
+### Adding Action Functions (i.e. clicking)
 
+Action functions allow you to very easily run code when you often want to. The best example of this is clicking a button.
+
+An action function must begin with 'on' followed by the property name of the [[InterfaceOutlet]], with the first letter of the property name capitalised.
+
+For example, the action function for 'okayButton' must be called 'onOkayButton'. The code below will change the text
+
+```lua
+function MyApplicationContainer:onOkayButton( event )
+    event.sender.text = "Clicked!"
+    -- or this, it's identical
+    self.okayButton.text = "Clicked!"
+end
+```

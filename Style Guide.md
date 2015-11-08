@@ -45,6 +45,10 @@ class "MyClass"
 class "ClassTwo"
 ```
 
+Classes that extend other classes should include the extended class' name at the end of its own. For example, a class that extends [[Container]] which makes a circle should be named `CircleContainer`. If something extends `CircleContainer` that, for example, makes it flash, should be called `FlashingCircleContainer`.
+
+If the class names becomes exceedingly long remove some of the words that are less relevant. This is not an overly strict rule except for the [[Container]] class. Most [[View]] subclasses do not mention [[View]] (for example, [[Button]], [[Label]], etc.)
+
 ## Interfaces
 
 Interfaces should follow the class naming style, but must be proceeded with an upper case 'I' (as in I for India).

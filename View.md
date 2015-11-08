@@ -1,5 +1,3 @@
-*This page is about graphical interfaces, not [[Class Interfaces]].*
-
 Views are one of the most important and frequently used class in Silica. Anything from a [[Button]] to a [[Window]] is a [[View]].
 
 Contents
@@ -243,7 +241,7 @@ theme:connect( roundedRectangle, "radius", "cornerRadius" )
 
 If you run your program now you'll probably see something; but probably not what you want. You'd expect your rounded rectangle to cover the entire view!
 
-This isn’t happening because after you insert the RoundedRectangle, the width of the View is changed to the width you set in the interface. This is because the properties you assigned in your interface file are actually set **after** the canvas is initialised (don't worry, there's good reasoning behind this, but it is annoying).
+This isn’t happening because after you insert the [[RoundedRectangle]], the width of the View is changed to the width you set in the interface. This is because the properties you assigned in your interface file are actually set **after** the canvas is initialised (don't worry, there's good reasoning behind this, but it is annoying).
 
 If you [[View]] changes size later your [[RoundedRectangle]] will stay it's original size (which is probably 1 x 1). So how do we fix this?
 
