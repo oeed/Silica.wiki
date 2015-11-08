@@ -15,17 +15,8 @@ Contents
 - [Changing a View's Appearance](#changing-a-views-appearance)
     - [How View Drawing Works](#how-view-drawing-works)
     - [Before You Begin](#before-you-begin)
-        - [Create a Theme Node](#create-a-theme-node)
-        - [Create the `initialiseCanvas` Function](#create-the-initialisecanvas-function)
     - [Setting a View's Fill Colour](#setting-a-views-fill-colour)
-        - [Adding a Theme Property](#adding-a-theme-property)
-        - [Linking the Theme Property to the Canvas](#linking-the-theme-property-to-the-canvas)
     - [Adding Basics Shapes to a View](#adding-basics-shapes-to-a-view)
-        - [Adding a Theme Property](#adding-a-theme-property-1)
-        - [Inserting the Rounded Rectangle](#inserting-the-rounded-rectangle)
-        - [Linking the Theme Properties to the Rounded Rectangle](#linking-the-theme-properties-to-the-rounded-rectangle)
-        - [Updating the Rounded Rectangle's Size](#updating-the-rounded-rectangles-size)
-        - [Conclusion: Adding Basics Shapes to a View](#conclusion-adding-basics-shapes-to-a-view)
 
 --------
 
@@ -187,7 +178,7 @@ end
 
 What this is doing is linking the `fillColour` property you defined in your theme (the last argument) to the `fillColour` property of `self.canvas`. If the theme changes or style changes this will automatically be updated.
 
-Because the theme property and `Canvas` property have the same name, you can omit the last argument, it will assume the same name. Hence, the bellow will result is the same as the code above.
+Because the theme property and `Canvas` property have the same name, you can omit the last argument, it will assume the same name. Hence, the below will result in the same as the code above.
 
 ```lua
 self.theme:connect( self.canvas, "fillColour" )
@@ -252,7 +243,7 @@ theme:connect( roundedRectangle, "radius", "cornerRadius" )
 
 If you run your program now you'll probably see something; but probably not what you want. You'd expect your rounded rectangle to cover the entire view!
 
-This isn't happening because in the time between you inserted your `RoundedRectangle` and it was drawn to the screen the width changed. This is because the properties you assigned in your interface file are actually set **after** the canvas is initialised (don't worry, there's good reasoning behind this, but it is annoying).
+This isn’t happening because after you insert the RoundedRectangle, the width of the View is changed to the width you set in the interface. This is because the properties you assigned in your interface file are actually set **after** the canvas is initialised (don't worry, there's good reasoning behind this, but it is annoying).
 
 If you `View` changes size later your `RoundedRectangle` will stay it's original size (which is probably 1 x 1). So how do we fix this?
 
