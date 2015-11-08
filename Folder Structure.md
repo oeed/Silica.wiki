@@ -1,14 +1,14 @@
 Contents
 ========
 
-- [Structure Within Folders][structure-within-folders]
-	- [Examples][examples]
-- [Main Folder Roles][main-folder-roles]
-	- [classes][classes]
-	- [fonts][fonts]
-	- [interfaces][interfaces]
-	- [resources][resources]
-	- [miscellaneous][miscellaneous]
+- [Structure Within Folders](#structure-within-folders)
+	- [Examples](#examples)
+- [Main Folder Roles](#main-folder-roles)
+	- [classes](#classes)
+	- [fonts](#fonts)
+	- [interfaces](#interfaces)
+	- [resources](#resources)
+	- [miscellaneous](#miscellaneous)
 
 --------
 

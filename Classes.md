@@ -1,15 +1,17 @@
 Contents
 ========
-- [Defining a class and properties][defining-a-class-and-properties]
-	- [Example][example]
-- [Functions in classes][functions-in-classes]
-	- [Instance functions][instance-functions]
-	- [Static functions][static-functions]
-- [Custom initialisers][custom-initialisers]
-- [Getters and setters][getters-and-setters]
-	- [Getters][getters]
-	- [Setters][setters]
 
+- [Defining a class and properties](#defining-a-class-and-properties)
+	- [Example](#example)
+- [Functions in classes](#functions-in-classes)
+	- [Instance functions](#instance-functions)
+	- [Static functions](#static-functions)
+- [Custom initialisers](#custom-initialisers)
+- [Getters and setters](#getters-and-setters)
+	- [Getters](#getters)
+	- [Setters](#setters)
+
+--------
 
 Silica has an extremely powerful and advanced class system, rivalling some fully object oriented languages' systems. The Silica class system is heavily modelled off the Objective-C system, so if you've used that (or any other reasonable object oriented language really) you should feel right at home.
 In a nutshell, the main features of Silica classes are:

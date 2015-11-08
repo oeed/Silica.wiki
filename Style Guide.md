@@ -1,22 +1,22 @@
 Contents
 ========
 
-- [Why is Using a Consistent Style Important?][why-is-using-a-consistent-style-important]
-- [Variable Naming][variable-naming]
-	- [Classes][classes]
-	- [Interfaces][interfaces]
-	- [Local Variables and Class Properties][local-variables-and-class-properties]
-	- [Constants and Enums][constants-and-enums]
-	- [Spelling][spelling]
-- [Class Defining][class-defining]
-- [Function Defining and Calling][function-defining-and-calling]
-	- [Defining Class Functions][defining-class-functions]
-	- [Calling Class Functions][calling-class-functions]
-	- [Function call/definition syntax][function-calldefinition-syntax]
-- [Commenting][commenting]
-	- [Doc Comments][doc-comments]
-- [Miscellaneous][miscellaneous]
-- [Helpful Regexes][helpful-regexes]
+- [Why is Using a Consistent Style Important?](#why-is-using-a-consistent-style-important)
+- [Variable Naming](#variable-naming)
+	- [Classes](#classes)
+	- [Interfaces](#interfaces)
+	- [Local Variables and Class Properties](#local-variables-and-class-properties)
+	- [Constants and Enums](#constants-and-enums)
+	- [Spelling](#spelling)
+- [Class Defining](#class-defining)
+- [Function Defining and Calling](#function-defining-and-calling)
+	- [Defining Class Functions](#defining-class-functions)
+	- [Calling Class Functions](#calling-class-functions)
+	- [Function call/definition syntax](#function-calldefinition-syntax)
+- [Commenting](#commenting)
+	- [Doc Comments](#doc-comments)
+- [Miscellaneous](#miscellaneous)
+- [Helpful Regexes](#helpful-regexes)
 
 --------
 

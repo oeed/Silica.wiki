@@ -1,13 +1,13 @@
 Contents
 ========
 
-- [Creating a Barebones Application][creating-a-barebones-application]
-    - [1. Installing Silica][1-installing-silica]
-    - [2. Setup Your Folder Structure][2-setup-your-folder-structure]
-    - [3. Subclassing Application][3-subclassing-application]
-    - [4.Creating the Startup File][4creating-the-startup-file]
-    - [5. Creating the Interface][5-creating-the-interface]
-- [Where to next?][where-to-next]
+- [Creating a Barebones Application](#creating-a-barebones-application)
+    - [1. Installing Silica](#1-installing-silica)
+    - [2. Setup Your Folder Structure](#2-setup-your-folder-structure)
+    - [3. Subclassing Application](#3-subclassing-application)
+    - [4.Creating the Startup File](#4creating-the-startup-file)
+    - [5. Creating the Interface](#5-creating-the-interface)
+- [Where to next?](#where-to-next)
 
 --------
 

@@ -5,27 +5,27 @@ Views are one of the most important and frequently used class in Silica. Anythin
 Contents
 ========
 
-- [Default Views][default-views]
-- [Role of a View][role-of-a-view]
-    - [What a View Does][what-a-view-does]
-    - [What a View Doesn't][what-a-view-doesnt]
-- [Creating a Custom View][creating-a-custom-view]
-    - [Prerequisites][prerequisites]
-    - [Creating a View Subclass][creating-a-view-subclass]
-- [Changing a View's Appearance][changing-a-views-appearance]
-    - [How View Drawing Works][how-view-drawing-works]
-    - [Before You Begin][before-you-begin]
-        - [Create a Theme Node][create-a-theme-node]
-        - [Create the `initialiseCanvas` Function][create-the-initialisecanvas-function]
-    - [Setting a View's Fill Colour][setting-a-views-fill-colour]
-        - [Adding a Theme Property][adding-a-theme-property]
-        - [Linking the Theme Property to the Canvas][linking-the-theme-property-to-the-canvas]
-    - [Adding Basics Shapes to a View][adding-basics-shapes-to-a-view]
-        - [Adding a Theme Property][adding-a-theme-property-1]
-        - [Inserting the Rounded Rectangle][inserting-the-rounded-rectangle]
-        - [Linking the Theme Properties to the Rounded Rectangle][linking-the-theme-properties-to-the-rounded-rectangle]
-        - [Updating the Rounded Rectangle's Size][updating-the-rounded-rectangles-size]
-        - [Conclusion: Adding Basics Shapes to a View][conclusion-adding-basics-shapes-to-a-view]
+- [Default Views](#default-views)
+- [Role of a View](#role-of-a-view)
+    - [What a View Does](#what-a-view-does)
+    - [What a View Doesn't](#what-a-view-doesnt)
+- [Creating a Custom View](#creating-a-custom-view)
+    - [Prerequisites](#prerequisites)
+    - [Creating a View Subclass](#creating-a-view-subclass)
+- [Changing a View's Appearance](#changing-a-views-appearance)
+    - [How View Drawing Works](#how-view-drawing-works)
+    - [Before You Begin](#before-you-begin)
+        - [Create a Theme Node](#create-a-theme-node)
+        - [Create the `initialiseCanvas` Function](#create-the-initialisecanvas-function)
+    - [Setting a View's Fill Colour](#setting-a-views-fill-colour)
+        - [Adding a Theme Property](#adding-a-theme-property)
+        - [Linking the Theme Property to the Canvas](#linking-the-theme-property-to-the-canvas)
+    - [Adding Basics Shapes to a View](#adding-basics-shapes-to-a-view)
+        - [Adding a Theme Property](#adding-a-theme-property-1)
+        - [Inserting the Rounded Rectangle](#inserting-the-rounded-rectangle)
+        - [Linking the Theme Properties to the Rounded Rectangle](#linking-the-theme-properties-to-the-rounded-rectangle)
+        - [Updating the Rounded Rectangle's Size](#updating-the-rounded-rectangles-size)
+        - [Conclusion: Adding Basics Shapes to a View](#conclusion-adding-basics-shapes-to-a-view)
 
 --------
 
