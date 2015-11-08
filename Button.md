@@ -30,11 +30,11 @@ Functions
 *Function description goes here*
 
 ##### Arguments
-1. **`name` – *type*** – *Description goes here*
-2. **`name` – *type*** *(optional)* – *Description goes here*2. 
+1. **`name`** – ***type*** – *Description goes here*
+2. **`name`** – ***type*** *(optional)* – *Description goes here*2. 
 
 ##### Return Values
-1. **`name` – *type*** – *Description goes here*
+1. **`name`** – ***type*** – *Description goes here*
 
 Examples and References
 -----------------------
