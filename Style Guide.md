@@ -86,7 +86,7 @@ class "MyClass" {
 
 ## Spelling
 
-British spelling **must** always be used (i.e., colour not color, centre not center). [[Classes#aliases|Aliases]] for class properties should also be made to allow for accessing the properties via. American spelling.
+British spelling **must** always be used (i.e., colour not color, centre not center). [[Aliases|Classes#aliases]] for class properties should also be made to allow for accessing the properties via. American spelling.
 
 ```lua
 local colour = Graphics.colours.RED

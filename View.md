@@ -135,7 +135,7 @@ As you are defining what a [[View]] looks like you will need to set properties i
 </Theme>
 ```
 
-### Create the [[initialiseCanvas]] Function
+### Create the `:initialiseCanvas` Function
 
 The initial setup of your Canvas' [[GraphicsObject]] instances **must** be done within [[initialiseCanvas]]. You **must** also call [[initialiseCanvas]] on super, if you do not your view will not have a [[Canvas]], meaning no drawing!
 

@@ -32,7 +32,7 @@ Within each of the main folders, how you structure your files is entirely up to 
 However, there is one important rule. You **cannot have files with identical names** anywhere within each of the main folders. All your subfolders are essentially ignored. This makes loading files *really* easy; all you need to do is state the name, not the path.
 
 > ##### Note
-> When programs are [[Packages|packaged]] all the files are flattened, moving all files out of their subfolders in to the main folder.
+> When programs are [[packaged|Packages]] all the files are flattened, moving all files out of their subfolders in to the main folder.
 > Subfolders should only be used to make your files easier to navigate. If there are other folders not included on the above list they will not be included in the package.
 
 ### Examples

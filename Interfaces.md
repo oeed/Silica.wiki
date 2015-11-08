@@ -126,7 +126,70 @@ self.application.interfaceName = "secondinterface"
 
 As each interface can define which theme it wants to use you can have different themes for different sections of your application.
 
+<!-- TODO: this could probably have a better title -->
+Managing an Interface (i.e., subclassing `ApplicationContainer`)
+======================
+
+TODO
+
 Interface Outlets
 =================
 
-TODO
+[[InterfaceOutlet]]s provide a really easy way to access the [[View]]s you create in your interface files.
+
+Linking Views
+-------------
+
+Before you can use [[InterfaceOutlet]]s you need to link the [[View]]s you 
+
+### Identifiers
+
+For a [[View]] to be connected to an [[InterfaceOutlet]] you must define the [[View]]'s `identifier`. The `identifier` is a unique name that a [[View]] has, you should generally should make it reasonably descriptive as.
+
+For example, a suitable `identifier` for a [[Button]] that says 'Okay' would be 'okayButton'. Whilst it will still work, using an `identifier` with spaces or non-Latin characters is not ideal. You should generally use a name that would work as a Lua variable.
+
+```xml
+<Button identifier="okayButton" text="Okay"/>
+```
+
+### Linking
+
+For a [[Container]] to track a [[View]] with an `identifier`, it must be linked using an [[InterfaceOutlet]].
+
+This is done by assigning a property in the properties table to an InterfaceOutlet.
+
+> ##### Note
+> You can either link an [[InterfaceOutlet]] to your [[ApplicationContainer]] subclass or, if it's also within another [[Container]], you can subclass the parent [[Container]] and link it to that. In most situations you will want to link it to your [[ApplicationContainer]] subclass, but this may not always be the case.
+
+
+```lua
+class "MyApplicationContainer" extends "ApplicationContainer" {
+    
+    propertyName = InterfaceOutlet( "identifier" );
+
+}
+```
+
+This will link a child [[View]] with "identifier" as its `identifier` to the property `propertyName`. `self.propertyName` can now be used to access the [[View]].
+
+----
+
+It is generally advisable for clarity to use the `identifier` as the property name. When this is the case you can omit the `identifier` string in the properties table.
+
+```lua
+class "MyApplicationContainer" extends "ApplicationContainer" {
+    
+    okayButton = InterfaceOutlet();
+
+}
+```
+
+Now whenever you access `self.okayButton` the 'Okay' [[Button]] will will be linked. For example, you could change the location of the [[Button]].
+
+```lua
+self.okayButton.x = 100
+```
+
+> ##### Note
+> It is important to note that before the desired [[View]] is added to the [[Container]] the value of the property will be `false`. During functions such as `:initialise` children have not yet been added and as such no [[InterfaceOutlet]]s will be linked. If you want to use a linked [[View]] as soon as possible use add a handle for the [[ReadyInterfaceEvent]].
+
