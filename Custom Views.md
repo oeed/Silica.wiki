@@ -135,7 +135,7 @@ As you are defining what a [[View]] looks like you will need to set properties i
 
 ### Create the `:initialiseCanvas` Function
 
-The initial setup of your Canvas' [[GraphicsObject]] instances **must** be done within [[initialiseCanvas]]. You **must** also call [[initialiseCanvas]] on super, if you do not your view will not have a [[Canvas]], meaning no drawing!
+The initial setup of your Canvas' [[GraphicsObject]] instances **must** be done within [[:initialiseCanvas|View#:initialiseCanvas]]. You **must** also call [[:initialiseCanvas|View#:initialiseCanvas]] on super, if you do not your view will not have a [[Canvas]], meaning no drawing!
 
 ```lua
 function CustomView:initialiseCanvas()
@@ -211,7 +211,7 @@ If you still have the code connecting `self.canvas` to `fillColour`, remove that
 First we need to create our rounded rectangle and insert it in to our canvas. Insert this code after the super call.
 
 ```lua
-local roundedRectangle = self.canvas:insert( RoundedRectangle( x, y, width, height ) )
+local roundedRectangleObject = self.canvas:insert( RoundedRectangle( x, y, width, height ) )
 ```
 
 Replace the `x`, `y`, `width` and `height` properties. With the values you want. To make it cover your entire view, you would use the following. All coordinates are relative to the [[View]], so a position 1, 1 will be in the top left corner. (Remember: self is referring to the [[View]])
@@ -230,8 +230,8 @@ Let's do that now. Add this after inserting the [[RoundedRectangle]].
 
 ```lua
 local theme = self.theme
-theme:connect( roundedRectangle, "fillColour" )
-theme:connect( roundedRectangle, "radius", "cornerRadius" )
+theme:connect( roundedRectangleObject, "fillColour" )
+theme:connect( roundedRectangleObject, "radius", "cornerRadius" )
 ```
 
 > ##### Note
@@ -258,7 +258,7 @@ First, define it in the properties table.
 ```lua
 class "CustomView" extends "View" {
 
-    roundedRectangle = false;
+    roundedRectangleObject = false;
     
 }
 ```
@@ -266,14 +266,14 @@ class "CustomView" extends "View" {
 Then assign the [[RoundedRectangle]] instance you created to the property in the `:initialiseCanvas` function.
 
 ```lua
-self.roundedRectangle = roundedRectangle
+roundedRectangleObject = roundedRectangleObject
 ```
 
 #### Updating the Size
 
-When `x`, y, `width` or `height` of your [[View]] changes it will call `:updateWidth` (or the equivalent depending upon what property changed).
+When `x`, y, `width` or `height` of your [[View]] changes it will call [[:updateWidth|View#:updateWidth]] (or the equivalent depending upon what property changed).
 
-As your [[RoundedRectangle]] only need to update its size, add the `:updateWidth` and `:updateHeight` functions.
+As your [[RoundedRectangle]] only need to update its size, add the [[:updateWidth|View#:updateWidth]] and [[:updateWidth|View#:updateHeight]] functions.
 
 ```lua
 function CustomView:updateWidth( width )
@@ -303,3 +303,51 @@ What you should try now:
 
 - Look at the [[Drawing]] page at the other shapes you can use, such as [[Circle]], and try to achieve the same result.
 - Read the next section, which explains how to assign non-theme based values to [[GraphicsObject]] subclasses, such as the [[Text]] object.
+
+Adding Text to a View
+=====================
+
+Text is added to a [[View]] using a [[GraphicsObject]] subclass called [[Text]]. The process is almost identical to the process used in the [Adding Basics Shapes to a View](#adding-basics-shapes-to-a-view) section. The main difference is you have to set the text of the [[Text]] object and update it when the changes.
+
+Follow the same process that was used to create a [[RoundedRectangle]], but instead of [[RoundedRectangle]] use a [[Text]] object. You don't need to connect your theme to the `cornerRadius` and `fillColour` properties, but you will need connect to the `textColour` property. You will need to keep the [[:updateWidth|View#:updateWidth]] and [[:updateHeight|View#:updateHeight]] functions because the [[Text]] object will clip its contents (i.e., the text) if not large enough.
+
+### Testing Time
+
+If you run your program it should open error free, but **nothing will be visible**. This is because you haven't actually set the text of the [[Text]] object yet.
+
+If something isn't working, try to figure out what's wrong based on the error and look back over the previous instructions and ensure that you followed the [[RoundedRectangle]] instructions correctly. If you're still lost [[Get Help]].
+
+### Adding the `text` Property
+
+Give your [[View]] subclass a new property called `text`. This property will work just like it does in [[View]] subclasses like [[Button]] and [[Label]]. When you set the `text` property, either in code or using an interface file, it will automatically change the text that is shown.
+
+If you want your [[View]] subclass to have a default value set the property value in the properties table to that value. In this case, the default will be *"Hello"*.
+
+```lua
+class "CustomView" extends "View" {
+
+    textObject = false;
+    text = "Hello";
+
+}
+```
+
+### Setting the Text
+
+Now that there is a property called `text` you can create a [[setter|Classes#setters]] which will call code whenever the `text` property is changed, including when the [[View]] is loaded from an interface file.
+
+Simply set the `text` property of the [[Text]] object to the new value of the `text` property.
+
+```lua
+function CustomView:setText( text )
+    self.text = text
+    self.textObject.text = text
+end
+```
+
+Reopen your program and voilà! You should see your text appear. If you set the `text` property of your an instance of your subclass the text should automatically change.
+
+> Note
+> If the text is cut off or you can't see it there's a strong chance your view is too small or the [[Text]] object is to small. If you want your [[View]] to automatically adjust its size based on the size of the text look at the [[Advance Concept – Autosizing]] page.
+
+![Text!!!](http://puu.sh/leTsh/6acc611f10.png)

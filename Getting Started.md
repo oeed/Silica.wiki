@@ -5,7 +5,7 @@ Contents
     - [1. Installing Silica](#1-installing-silica)
     - [2. Setup Your Folder Structure](#2-setup-your-folder-structure)
     - [3. Subclassing Application](#3-subclassing-application)
-    - [4.Creating the Startup File](#4creating-the-startup-file)
+    - [4. Creating the Startup File](#4creating-the-startup-file)
     - [5. Creating the Interface](#5-creating-the-interface)
 - [Where to next?](#where-to-next)
 
@@ -85,7 +85,7 @@ You'll notice that we have two properties in the *properties table*. They are bo
 
 `interfaceName` is the name of the interface that should be shown when your program starts, we'll talk about that soon. 😉
 
-### 4.Creating the Startup File
+### 4. Creating the Startup File
 
 Running your programs requires one 'normal' script file. Call this file whatever you what to type in to the shell to start it. Alternatively, call it `startup` so it will run when the computer turns on.
 
@@ -166,9 +166,10 @@ That's it for the Getting Started guide. Hopefully you've got a grasp on how to 
 
 From here you can do anything! The next IDE? The best image editor 16 colours have ever seen? It's up to you!
 
-There are endless of things you can do with Silica. To get started, I would take a look at the basic sections of each of these pages (probably in this order) and then move on to specific areas you want to know more about.
+There are endless of things you can do with Silica. To get started, I would take a look at the basic sections of each of these pages (probably in the given order) and then move on to specific areas you want to know more about.
 
-1. [[Interfaces]]
-2. [[Tutorial: Basic User Interaction]]
+1. [[Tutorial – Basic User Interaction]]
+2. [[Interfaces]]
 3. [[Classes]]
 4. [[Folder Structure]]
+5. [[Themes]]
