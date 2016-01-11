@@ -43,7 +43,7 @@ The above will create a [[Label]] at `10, 10` says "I'm a label".
 
 ### Nodes With Children
 
-A nodes that represent a [[Container]] **must** have closing and opening tags (i.e. `div` tags in HTML), even if they have no children.
+All nodes that represent a [[Container]] **must** have closing and opening tags (i.e. `div` tags in HTML), even if they have no children.
 
 ```xml
 <ScrollContainer>
@@ -121,7 +121,7 @@ Whilst there are many, many situations where using multiple interfaces could be 
 - A settings page
 - A menu page with sub-pages
 
-Smartphones do this a lot due to their smaller screen size, which is also why they're particular useful in Silica. Think of the list of conversations and the individual conversation in a messaging app as separate interface files.
+Smartphones do this a lot due to their smaller screen size, which is also why they're particular useful in Silica. Think of the list of conversations and the individual conversation in a messaging app both as separate interface files.
 
 Changing Interface
 ------------------
@@ -134,7 +134,7 @@ As you can use `self.application` on all classes to get the [[Application]] inst
 self.application.interfaceName = "secondinterface"
 ```
 
-As each interface can define which theme it wants to use you can have different themes for different sections of your application.
+As each interface can define which theme it wants to use, you can have different themes for different sections of your application.
 
 
 Managing an Interface's Content
@@ -151,11 +151,11 @@ The best method to use in the situations described above is to subclass [[Applic
 ### Naming [[ApplicationContainer]] Subclasses
 As described in the [[Style Guide]], subclasses of [[Container]] should keep the name of the extended class at the end of the name. You should use a name for each [[ApplicationContainer]] subclass that accurately describes its interface.
 
-For example, the [[ApplicationContainer]] subclass for your settings page should be called `SettingsApplicationContainer`. If you only have one [[ApplicationContainer]] subclass use the name of the application; for example, `PhotoshopApplicationContainer`.
+For example, the [[ApplicationContainer]] subclass for your settings page should be called `SettingsApplicationContainer`. If you only have one [[ApplicationContainer]], subclass use the name of the application; for example, `PhotoshopApplicationContainer`.
 
 ### Loading the Subclass
 
-You will have noticed in previous interface files you have made the root element has been [[ApplicationContainer]]. This time you will instead want to use the name of your subclass.
+You will have noticed in previous interface files you have made that the root element has been [[ApplicationContainer]]. This time you will instead want to use the name of your subclass.
 
 *settings.sinterface*
 ```xml

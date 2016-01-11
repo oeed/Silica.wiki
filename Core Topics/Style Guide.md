@@ -27,7 +27,7 @@ Why is Using a Consistent Style Important?
 
 Good question. If you ask me, these are the main reasons:
 
-- It looks nice. Seriously.
+- It looks nice.
 - Collaborative projects are much more hassle free when everyone uses the same style.
 - Your code can be read and understood by others.
 
