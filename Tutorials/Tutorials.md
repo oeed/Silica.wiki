@@ -1,4 +1,6 @@
-The tutorials on this wiki are slower, step-by-step instructions for some of Silica's core concepts. Once you have completed all of the essential tutorials it is recommended to look at the [[Core Topics]] page and find a few topics that interest you. These explain the most important aspects of Silica in greater detail.
+The tutorials on this wiki are slower, step-by-step instructions for some of Silica's core concepts.
+
+Once you have completed all of the essential tutorials it is recommended to look at the [[Core Topics]] page and find a few topics that interest you. These explain the most important aspects of Silica in greater detail.
 
 ## Tutorial Series
 
