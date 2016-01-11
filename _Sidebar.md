@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Getting Started|Tutorial - Getting Started]]
+[[Getting Started|Tutorials/Silica 101/Tutorial – Getting Started]]
 
 [[Tutorials]]
 
