@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Getting Started|Tutorials - Getting Started]]
+[[Getting Started|Tutorial - Getting Started]]
 
 [[Tutorials]]
 
